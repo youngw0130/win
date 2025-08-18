@@ -342,6 +342,106 @@ class AppProvider extends ChangeNotifier {
         return 'AI와 대화하며 발음 연습하기';
       case 'vocabulary_description':
         return '학습한 단어들을 모아보기';
+      case 'previous':
+        return '이전';
+      case 'next':
+        return '다음';
+      case 'select_language_description':
+        return '서비스를 이용할 언어를 선택해주세요';
+      case 'select_industry_description':
+        return '현재 일하고 있는 업종을 선택해주세요';
+      case 'agriculture':
+        return '농축산업';
+      case 'fishing':
+        return '어업';
+      case 'manufacturing':
+        return '제조업';
+      case 'select_daily_categories':
+        return '생활용어 선택';
+      case 'select_daily_categories_description':
+        return '일상생활에서 자주 사용하는 용어를 선택해주세요\n(중복 선택 가능)';
+      case 'medical':
+        return '의료건강';
+      case 'admin':
+        return '행정공공 서비스';
+      case 'culture':
+        return '문화여가';
+      case 'finance':
+        return '금융소비';
+      case 'transport':
+        return '교통이동';
+      case 'select_job_description':
+        return '현재 일하고 있는 직종을 선택해주세요';
+      case 'formwork':
+        return '형틀목공';
+      case 'plumbing':
+        return '건축배관';
+      case 'carpentry':
+        return '건축목공';
+      case 'rebar':
+        return '철근';
+      case 'scaffolding':
+        return '비계';
+      case 'stonework':
+        return '석공';
+      case 'bricklaying':
+        return '조적';
+      case 'tiling':
+        return '타일';
+      case 'concrete':
+        return '콘크리트';
+      case 'select_dialect_description':
+        return '상사가 사용하는 사투리를 선택해주세요';
+      case 'standard':
+        return '표준어';
+      case 'gyeonggi':
+        return '경기도';
+      case 'gangwon':
+        return '강원도';
+      case 'jeolla':
+        return '전라도';
+      case 'western_gyeongnam':
+        return '서부경남';
+      case 'chungcheong':
+        return '충청도';
+      case 'jeju':
+        return '제주도';
+      case 'region_standard':
+        return '표준 한국어';
+      case 'region_gyeonggi':
+        return '경기도 지역';
+      case 'region_gangwon':
+        return '강원도 지역';
+      case 'region_jeolla':
+        return '전라도 지역';
+      case 'region_western_gyeongnam':
+        return '서부 경상남도 지역';
+      case 'region_gyeongsang':
+        return '경상도 지역';
+      case 'region_chungcheong':
+        return '충청도 지역';
+      case 'region_jeju':
+        return '제주도 지역';
+      case 'select_level_description':
+        return '현재 한국어 학습 수준을 선택해주세요';
+      case 'elementary':
+        return '초급';
+      case 'intermediate':
+        return '중급';
+      case 'advanced':
+        return '고급';
+      case 'expert':
+        return '전문가';
+      case 'beginner_description':
+        return '처음 배우는 단계';
+      case 'elementary_description':
+        return '기초 단계';
+      case 'intermediate_description':
+        return '중간 단계';
+      case 'advanced_description':
+        return '고급 단계';
+      case 'expert_description':
+        return '전문가 단계';
       default:
         return key;
     }
@@ -407,6 +507,106 @@ class AppProvider extends ChangeNotifier {
         return 'Practice pronunciation with AI conversation';
       case 'vocabulary_description':
         return 'View learned words';
+      case 'previous':
+        return 'Previous';
+      case 'next':
+        return 'Next';
+      case 'select_language_description':
+        return 'Please select the language to use';
+      case 'select_industry_description':
+        return 'Please select your current industry';
+      case 'agriculture':
+        return 'Agriculture & Livestock';
+      case 'fishing':
+        return 'Fishing';
+      case 'manufacturing':
+        return 'Manufacturing';
+      case 'select_daily_categories':
+        return 'Select Daily Life Terms';
+      case 'select_daily_categories_description':
+        return 'Select terms you use in daily life (multiple selection)';
+      case 'medical':
+        return 'Health & Medical';
+      case 'admin':
+        return 'Administration & Public Services';
+      case 'culture':
+        return 'Culture & Leisure';
+      case 'finance':
+        return 'Finance & Consumer';
+      case 'transport':
+        return 'Transportation & Mobility';
+      case 'select_job_description':
+        return 'Please select your current job type';
+      case 'formwork':
+        return 'Formwork Carpentry';
+      case 'plumbing':
+        return 'Building Plumbing';
+      case 'carpentry':
+        return 'Building Carpentry';
+      case 'rebar':
+        return 'Rebar Work';
+      case 'scaffolding':
+        return 'Scaffolding';
+      case 'stonework':
+        return 'Stonework';
+      case 'bricklaying':
+        return 'Bricklaying';
+      case 'tiling':
+        return 'Tiling';
+      case 'concrete':
+        return 'Concrete';
+      case 'select_dialect_description':
+        return 'Please select the dialect your supervisor uses';
+      case 'standard':
+        return 'Standard Korean';
+      case 'gyeonggi':
+        return 'Gyeonggi';
+      case 'gangwon':
+        return 'Gangwon';
+      case 'jeolla':
+        return 'Jeolla';
+      case 'western_gyeongnam':
+        return 'Western Gyeongnam';
+      case 'chungcheong':
+        return 'Chungcheong';
+      case 'jeju':
+        return 'Jeju';
+      case 'region_standard':
+        return 'Standard Korean';
+      case 'region_gyeonggi':
+        return 'Gyeonggi region';
+      case 'region_gangwon':
+        return 'Gangwon region';
+      case 'region_jeolla':
+        return 'Jeolla region';
+      case 'region_western_gyeongnam':
+        return 'Western Gyeongsangnam-do region';
+      case 'region_gyeongsang':
+        return 'Gyeongsang region';
+      case 'region_chungcheong':
+        return 'Chungcheong region';
+      case 'region_jeju':
+        return 'Jeju region';
+      case 'select_level_description':
+        return 'Please select your current Korean learning level';
+      case 'elementary':
+        return 'Elementary';
+      case 'intermediate':
+        return 'Intermediate';
+      case 'advanced':
+        return 'Advanced';
+      case 'expert':
+        return 'Expert';
+      case 'beginner_description':
+        return 'For absolute beginners';
+      case 'elementary_description':
+        return 'Basic level';
+      case 'intermediate_description':
+        return 'Intermediate level';
+      case 'advanced_description':
+        return 'Advanced level';
+      case 'expert_description':
+        return 'Expert level';
       default:
         return key;
     }
@@ -472,6 +672,106 @@ class AppProvider extends ChangeNotifier {
         return 'Luyện phát âm với cuộc trò chuyện AI';
       case 'vocabulary_description':
         return 'Xem các từ đã học';
+      case 'previous':
+        return 'Trước';
+      case 'next':
+        return 'Tiếp theo';
+      case 'select_language_description':
+        return 'Vui lòng chọn ngôn ngữ sử dụng';
+      case 'select_industry_description':
+        return 'Vui lòng chọn ngành bạn đang làm';
+      case 'agriculture':
+        return 'Nông nghiệp & Chăn nuôi';
+      case 'fishing':
+        return 'Ngư nghiệp';
+      case 'manufacturing':
+        return 'Sản xuất';
+      case 'select_daily_categories':
+        return 'Chọn từ vựng đời sống';
+      case 'select_daily_categories_description':
+        return 'Chọn các thuật ngữ sử dụng hằng ngày (có thể chọn nhiều)';
+      case 'medical':
+        return 'Y tế & Sức khỏe';
+      case 'admin':
+        return 'Hành chính & Dịch vụ công';
+      case 'culture':
+        return 'Văn hóa & Giải trí';
+      case 'finance':
+        return 'Tài chính & Tiêu dùng';
+      case 'transport':
+        return 'Giao thông & Di chuyển';
+      case 'select_job_description':
+        return 'Vui lòng chọn loại công việc hiện tại';
+      case 'formwork':
+        return 'Cốp pha';
+      case 'plumbing':
+        return 'Hệ thống ống nước xây dựng';
+      case 'carpentry':
+        return 'Mộc xây dựng';
+      case 'rebar':
+        return 'Cốt thép';
+      case 'scaffolding':
+        return 'Giàn giáo';
+      case 'stonework':
+        return 'Đá';
+      case 'bricklaying':
+        return 'Xây gạch';
+      case 'tiling':
+        return 'Ốp lát';
+      case 'concrete':
+        return 'Bê tông';
+      case 'select_dialect_description':
+        return 'Vui lòng chọn phương ngữ sếp của bạn sử dụng';
+      case 'standard':
+        return 'Tiếng Hàn chuẩn';
+      case 'gyeonggi':
+        return 'Gyeonggi';
+      case 'gangwon':
+        return 'Gangwon';
+      case 'jeolla':
+        return 'Jeolla';
+      case 'western_gyeongnam':
+        return 'Tây Gyeongnam';
+      case 'chungcheong':
+        return 'Chungcheong';
+      case 'jeju':
+        return 'Jeju';
+      case 'region_standard':
+        return 'Tiếng Hàn chuẩn';
+      case 'region_gyeonggi':
+        return 'Khu vực Gyeonggi';
+      case 'region_gangwon':
+        return 'Khu vực Gangwon';
+      case 'region_jeolla':
+        return 'Khu vực Jeolla';
+      case 'region_western_gyeongnam':
+        return 'Khu vực tây Gyeongsangnam-do';
+      case 'region_gyeongsang':
+        return 'Khu vực Gyeongsang';
+      case 'region_chungcheong':
+        return 'Khu vực Chungcheong';
+      case 'region_jeju':
+        return 'Khu vực Jeju';
+      case 'select_level_description':
+        return 'Vui lòng chọn trình độ học tiếng Hàn hiện tại';
+      case 'elementary':
+        return 'Sơ cấp';
+      case 'intermediate':
+        return 'Trung cấp';
+      case 'advanced':
+        return 'Cao cấp';
+      case 'expert':
+        return 'Chuyên gia';
+      case 'beginner_description':
+        return 'Dành cho người mới bắt đầu';
+      case 'elementary_description':
+        return 'Trình độ cơ bản';
+      case 'intermediate_description':
+        return 'Trình độ trung cấp';
+      case 'advanced_description':
+        return 'Trình độ cao cấp';
+      case 'expert_description':
+        return 'Trình độ chuyên gia';
       default:
         return key;
     }
@@ -537,6 +837,106 @@ class AppProvider extends ChangeNotifier {
         return 'ฝึกการออกเสียงกับ AI สนทนา';
       case 'vocabulary_description':
         return 'ดูคำศัพท์ที่ได้เรียนรู้';
+      case 'previous':
+        return 'ก่อนหน้า';
+      case 'next':
+        return 'ถัดไป';
+      case 'select_language_description':
+        return 'โปรดเลือกภาษาที่ต้องการใช้';
+      case 'select_industry_description':
+        return 'โปรดเลือกอุตสาหกรรมที่คุณทำงานอยู่';
+      case 'agriculture':
+        return 'เกษตรและปศุสัตว์';
+      case 'fishing':
+        return 'ประมง';
+      case 'manufacturing':
+        return 'การผลิต';
+      case 'select_daily_categories':
+        return 'เลือกคำศัพท์ชีวิตประจำวัน';
+      case 'select_daily_categories_description':
+        return 'เลือกคำที่ใช้ในชีวิตประจำวัน (เลือกได้หลายข้อ)';
+      case 'medical':
+        return 'สุขภาพและการแพทย์';
+      case 'admin':
+        return 'การบริหารและบริการสาธารณะ';
+      case 'culture':
+        return 'วัฒนธรรมและนันทนาการ';
+      case 'finance':
+        return 'การเงินและการบริโภค';
+      case 'transport':
+        return 'การขนส่งและการเดินทาง';
+      case 'select_job_description':
+        return 'โปรดเลือกประเภทงานปัจจุบันของคุณ';
+      case 'formwork':
+        return 'งานแบบหล่อ';
+      case 'plumbing':
+        return 'ประปาอาคาร';
+      case 'carpentry':
+        return 'ช่างไม้ก่อสร้าง';
+      case 'rebar':
+        return 'เหล็กเสริม';
+      case 'scaffolding':
+        return 'นั่งร้าน';
+      case 'stonework':
+        return 'งานหิน';
+      case 'bricklaying':
+        return 'งานก่ออิฐ';
+      case 'tiling':
+        return 'ปูกระเบื้อง';
+      case 'concrete':
+        return 'คอนกรีต';
+      case 'select_dialect_description':
+        return 'โปรดเลือกสำเนียงที่หัวหน้าของคุณใช้';
+      case 'standard':
+        return 'ภาษาเกาหลีมาตรฐาน';
+      case 'gyeonggi':
+        return 'คยองกี';
+      case 'gangwon':
+        return 'คังวอน';
+      case 'jeolla':
+        return 'ชอลลา';
+      case 'western_gyeongnam':
+        return 'กยองนัมฝั่งตะวันตก';
+      case 'chungcheong':
+        return 'ชุงชอง';
+      case 'jeju':
+        return 'เชจู';
+      case 'region_standard':
+        return 'ภาษาเกาหลีมาตรฐาน';
+      case 'region_gyeonggi':
+        return 'ภูมิภาคคยองกี';
+      case 'region_gangwon':
+        return 'ภูมิภาคคังวอน';
+      case 'region_jeolla':
+        return 'ภูมิภาคชอลลา';
+      case 'region_western_gyeongnam':
+        return 'ภูมิภาคกยองซังนัมโดฝั่งตะวันตก';
+      case 'region_gyeongsang':
+        return 'ภูมิภาคคยองซัง';
+      case 'region_chungcheong':
+        return 'ภูมิภาคชุงชอง';
+      case 'region_jeju':
+        return 'ภูมิภาคเชจู';
+      case 'select_level_description':
+        return 'โปรดเลือกระดับการเรียนภาษาเกาหลีของคุณ';
+      case 'elementary':
+        return 'ขั้นต้น';
+      case 'intermediate':
+        return 'ระดับกลาง';
+      case 'advanced':
+        return 'ระดับสูง';
+      case 'expert':
+        return 'ผู้เชี่ยวชาญ';
+      case 'beginner_description':
+        return 'สำหรับผู้เริ่มต้น';
+      case 'elementary_description':
+        return 'ระดับพื้นฐาน';
+      case 'intermediate_description':
+        return 'ระดับกลาง';
+      case 'advanced_description':
+        return 'ระดับสูง';
+      case 'expert_description':
+        return 'ระดับผู้เชี่ยวชาญ';
       default:
         return key;
     }
@@ -602,6 +1002,106 @@ class AppProvider extends ChangeNotifier {
         return 'Latihan pengucapan dengan percakapan AI';
       case 'vocabulary_description':
         return 'Lihat kata-kata yang telah dipelajari';
+      case 'previous':
+        return 'Sebelumnya';
+      case 'next':
+        return 'Berikutnya';
+      case 'select_language_description':
+        return 'Pilih bahasa yang akan digunakan';
+      case 'select_industry_description':
+        return 'Silakan pilih industri tempat Anda bekerja';
+      case 'agriculture':
+        return 'Pertanian & Peternakan';
+      case 'fishing':
+        return 'Perikanan';
+      case 'manufacturing':
+        return 'Manufaktur';
+      case 'select_daily_categories':
+        return 'Pilih Istilah Kehidupan Sehari-hari';
+      case 'select_daily_categories_description':
+        return 'Pilih istilah yang sering digunakan sehari-hari (bisa pilih banyak)';
+      case 'medical':
+        return 'Kesehatan & Medis';
+      case 'admin':
+        return 'Administrasi & Layanan Publik';
+      case 'culture':
+        return 'Budaya & Rekreasi';
+      case 'finance':
+        return 'Keuangan & Konsumsi';
+      case 'transport':
+        return 'Transportasi & Mobilitas';
+      case 'select_job_description':
+        return 'Silakan pilih jenis pekerjaan Anda saat ini';
+      case 'formwork':
+        return 'Bekisting';
+      case 'plumbing':
+        return 'Plumbing Bangunan';
+      case 'carpentry':
+        return 'Pertukangan Bangunan';
+      case 'rebar':
+        return 'Besi Tulangan';
+      case 'scaffolding':
+        return 'Perancah';
+      case 'stonework':
+        return 'Pekerjaan Batu';
+      case 'bricklaying':
+        return 'Pemasangan Bata';
+      case 'tiling':
+        return 'Pemasangan Ubin';
+      case 'concrete':
+        return 'Beton';
+      case 'select_dialect_description':
+        return 'Silakan pilih dialek yang digunakan atasan Anda';
+      case 'standard':
+        return 'Bahasa Korea Standar';
+      case 'gyeonggi':
+        return 'Gyeonggi';
+      case 'gangwon':
+        return 'Gangwon';
+      case 'jeolla':
+        return 'Jeolla';
+      case 'western_gyeongnam':
+        return 'Gyeongnam Barat';
+      case 'chungcheong':
+        return 'Chungcheong';
+      case 'jeju':
+        return 'Jeju';
+      case 'region_standard':
+        return 'Bahasa Korea Standar';
+      case 'region_gyeonggi':
+        return 'Wilayah Gyeonggi';
+      case 'region_gangwon':
+        return 'Wilayah Gangwon';
+      case 'region_jeolla':
+        return 'Wilayah Jeolla';
+      case 'region_western_gyeongnam':
+        return 'Wilayah Gyeongsangnam-do Barat';
+      case 'region_gyeongsang':
+        return 'Wilayah Gyeongsang';
+      case 'region_chungcheong':
+        return 'Wilayah Chungcheong';
+      case 'region_jeju':
+        return 'Wilayah Jeju';
+      case 'select_level_description':
+        return 'Silakan pilih tingkat belajar bahasa Korea Anda saat ini';
+      case 'elementary':
+        return 'Dasar';
+      case 'intermediate':
+        return 'Menengah';
+      case 'advanced':
+        return 'Lanjutan';
+      case 'expert':
+        return 'Ahli';
+      case 'beginner_description':
+        return 'Untuk pemula';
+      case 'elementary_description':
+        return 'Tingkat dasar';
+      case 'intermediate_description':
+        return 'Tingkat menengah';
+      case 'advanced_description':
+        return 'Tingkat lanjutan';
+      case 'expert_description':
+        return 'Tingkat ahli';
       default:
         return key;
     }

@@ -64,6 +64,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   
   @override
   Widget build(BuildContext context) {
+    final appProvider = context.watch<AppProvider>();
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -87,7 +88,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         TextButton(
                           onPressed: _previousStep,
                           child: Text(
-                            '이전',
+                            appProvider.getText('previous'),
                             style: TextStyle(color: Colors.blue[600]),
                           ),
                         ),
@@ -164,7 +165,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               
               // 제목
               Text(
-                '언어 선택',
+                appProvider.getText('select_language'),
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: Colors.blue[800],
@@ -176,7 +177,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               
               // 설명
               Text(
-                '서비스를 이용할 언어를 선택해주세요',
+                appProvider.getText('select_language_description'),
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   color: Colors.grey[600],
                 ),
@@ -247,7 +248,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ),
                   ),
                   child: Text(
-                    '다음',
+                    appProvider.getText('next'),
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -265,10 +266,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     return Consumer<AppProvider>(
       builder: (context, appProvider, child) {
         final industries = [
-          {'code': 'agriculture', 'name': '농축산업', 'icon': Icons.agriculture},
-          {'code': 'fishing', 'name': '어업', 'icon': Icons.water},
-          {'code': 'manufacturing', 'name': '제조업', 'icon': Icons.factory},
-          {'code': 'construction', 'name': '건설업', 'icon': Icons.construction},
+          {'code': 'agriculture', 'icon': Icons.agriculture},
+          {'code': 'fishing', 'icon': Icons.water},
+          {'code': 'manufacturing', 'icon': Icons.factory},
+          {'code': 'construction', 'icon': Icons.construction},
         ];
         
         return SingleChildScrollView(
@@ -279,7 +280,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               
               // 제목
               Text(
-                '업종 선택',
+                appProvider.getText('select_industry'),
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: Colors.blue[800],
@@ -291,7 +292,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               
               // 설명
               Text(
-                '현재 일하고 있는 업종을 선택해주세요',
+                appProvider.getText('select_industry_description'),
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   color: Colors.grey[600],
                 ),
@@ -313,7 +314,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       ),
                       const SizedBox(width: 16),
                       Text(
-                        industry['name'] as String,
+                        appProvider.getText(industry['code'] as String),
                         style: Theme.of(context).textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.w500,
                         ),
@@ -356,7 +357,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ),
                   ),
                   child: Text(
-                    '다음',
+                    appProvider.getText('next'),
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -374,11 +375,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     return Consumer<AppProvider>(
       builder: (context, appProvider, child) {
         final categories = [
-          {'code': 'medical', 'name': '의료건강', 'icon': Icons.medical_services, 'color': Colors.red},
-          {'code': 'admin', 'name': '행정공공 서비스', 'icon': Icons.admin_panel_settings, 'color': Colors.blue},
-          {'code': 'culture', 'name': '문화여가', 'icon': Icons.movie, 'color': Colors.purple},
-          {'code': 'finance', 'name': '금융소비', 'icon': Icons.account_balance_wallet, 'color': Colors.green},
-          {'code': 'transport', 'name': '교통이동', 'icon': Icons.directions_car, 'color': Colors.orange},
+          {'code': 'medical', 'icon': Icons.medical_services, 'color': Colors.red},
+          {'code': 'admin', 'icon': Icons.admin_panel_settings, 'color': Colors.blue},
+          {'code': 'culture', 'icon': Icons.movie, 'color': Colors.purple},
+          {'code': 'finance', 'icon': Icons.account_balance_wallet, 'color': Colors.green},
+          {'code': 'transport', 'icon': Icons.directions_car, 'color': Colors.orange},
         ];
         
         return SingleChildScrollView(
@@ -389,7 +390,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               
               // 제목
               Text(
-                '생활용어 선택',
+                appProvider.getText('select_daily_categories'),
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: Colors.blue[800],
@@ -401,7 +402,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               
               // 설명
               Text(
-                '일상생활에서 자주 사용하는 용어를 선택해주세요\n(중복 선택 가능)',
+                appProvider.getText('select_daily_categories_description'),
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   color: Colors.grey[600],
                 ),
@@ -423,7 +424,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       ),
                       const SizedBox(width: 16),
                       Text(
-                        category['name'] as String,
+                        appProvider.getText(category['code'] as String),
                         style: Theme.of(context).textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.w500,
                         ),
@@ -466,7 +467,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ),
                   ),
                   child: Text(
-                    '다음',
+                    appProvider.getText('next'),
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -484,16 +485,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     return Consumer<AppProvider>(
       builder: (context, appProvider, child) {
         final jobs = [
-          {'code': 'formwork', 'name': '형틀목공', 'icon': Icons.handyman},
-          {'code': 'plumbing', 'name': '건축배관', 'icon': Icons.plumbing},
-          {'code': 'carpentry', 'name': '건축목공', 'icon': Icons.handyman},
-          {'code': 'rebar', 'name': '철근', 'icon': Icons.construction},
-          {'code': 'scaffolding', 'name': '비계', 'icon': Icons.stairs},
-          {'code': 'stonework', 'name': '석공', 'icon': Icons.square},
-          {'code': 'painting', 'name': '도장', 'icon': Icons.brush},
-          {'code': 'bricklaying', 'name': '조적', 'icon': Icons.square},
-          {'code': 'tiling', 'name': '타일', 'icon': Icons.square},
-          {'code': 'concrete', 'name': '콘크리트', 'icon': Icons.construction},
+          {'code': 'formwork', 'icon': Icons.handyman},
+          {'code': 'plumbing', 'icon': Icons.plumbing},
+          {'code': 'carpentry', 'icon': Icons.handyman},
+          {'code': 'rebar', 'icon': Icons.construction},
+          {'code': 'scaffolding', 'icon': Icons.stairs},
+          {'code': 'stonework', 'icon': Icons.square},
+          {'code': 'painting', 'icon': Icons.brush},
+          {'code': 'bricklaying', 'icon': Icons.square},
+          {'code': 'tiling', 'icon': Icons.square},
+          {'code': 'concrete', 'icon': Icons.construction},
         ];
         
         return SingleChildScrollView(
@@ -504,7 +505,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               
               // 제목
               Text(
-                '직종 선택',
+                appProvider.getText('select_job'),
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: Colors.blue[800],
@@ -516,7 +517,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               
               // 설명
               Text(
-                '현재 일하고 있는 직종을 선택해주세요',
+                appProvider.getText('select_job_description'),
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   color: Colors.grey[600],
                 ),
@@ -538,7 +539,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       ),
                       const SizedBox(width: 16),
                       Text(
-                        job['name'] as String,
+                        appProvider.getText(job['code'] as String),
                         style: Theme.of(context).textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.w500,
                         ),
@@ -581,7 +582,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ),
                   ),
                   child: Text(
-                    '다음',
+                    appProvider.getText('next'),
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -599,14 +600,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     return Consumer<AppProvider>(
       builder: (context, appProvider, child) {
         final dialects = [
-          {'code': 'standard', 'name': '표준어', 'region': '표준 한국어'},
-          {'code': 'gyeonggi', 'name': '경기도', 'region': '경기도 지역'},
-          {'code': 'gangwon', 'name': '강원도', 'region': '강원도 지역'},
-          {'code': 'jeolla', 'name': '전라도', 'region': '전라도 지역'},
-          {'code': 'western_gyeongnam', 'name': '서부경남', 'region': '서부 경상남도 지역'},
-          {'code': 'gyeongsang', 'name': '경상도', 'region': '경상도 지역'},
-          {'code': 'chungcheong', 'name': '충청도', 'region': '충청도 지역'},
-          {'code': 'jeju', 'name': '제주도', 'region': '제주도 지역'},
+          {'code': 'standard'},
+          {'code': 'gyeonggi'},
+          {'code': 'gangwon'},
+          {'code': 'jeolla'},
+          {'code': 'western_gyeongnam'},
+          {'code': 'gyeongsang'},
+          {'code': 'chungcheong'},
+          {'code': 'jeju'},
         ];
         
         return SingleChildScrollView(
@@ -617,7 +618,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               
               // 제목
               Text(
-                '사투리 선택',
+                appProvider.getText('select_dialect'),
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: Colors.blue[800],
@@ -629,7 +630,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               
               // 설명
               Text(
-                '상사가 사용하는 사투리를 선택해주세요',
+                appProvider.getText('select_dialect_description'),
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   color: Colors.grey[600],
                 ),
@@ -643,12 +644,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 padding: const EdgeInsets.symmetric(vertical: 8.0),
                 child: RadioListTile<String>(
                   title: Text(
-                    dialect['name'] as String,
+                    appProvider.getText(dialect['code'] as String),
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w500,
                     ),
                   ),
-                  subtitle: Text(dialect['region'] as String),
+                  subtitle: Text(appProvider.getText('region_${dialect['code']}')),
                   value: dialect['code'] as String,
                   groupValue: appProvider.selectedDialect,
                   onChanged: (value) {
@@ -685,7 +686,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ),
                   ),
                   child: Text(
-                    '다음',
+                    appProvider.getText('next'),
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -703,11 +704,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     return Consumer<AppProvider>(
       builder: (context, appProvider, child) {
         final levels = [
-          {'code': 'beginner', 'name': '초심자', 'description': '처음 배우는 단계'},
-          {'code': 'elementary', 'name': '초급', 'description': '기초 단계'},
-          {'code': 'intermediate', 'name': '중급', 'description': '중간 단계'},
-          {'code': 'advanced', 'name': '고급', 'description': '고급 단계'},
-          {'code': 'expert', 'name': '전문가', 'description': '전문가 단계'},
+          {'code': 'beginner'},
+          {'code': 'elementary'},
+          {'code': 'intermediate'},
+          {'code': 'advanced'},
+          {'code': 'expert'},
         ];
         
         return SingleChildScrollView(
@@ -718,7 +719,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               
               // 제목
               Text(
-                '학습 수준 선택',
+                appProvider.getText('select_level'),
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: Colors.blue[800],
@@ -730,7 +731,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               
               // 설명
               Text(
-                '현재 한국어 학습 수준을 선택해주세요',
+                appProvider.getText('select_level_description'),
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   color: Colors.grey[600],
                 ),
@@ -744,12 +745,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 padding: const EdgeInsets.symmetric(vertical: 8.0),
                 child: RadioListTile<String>(
                   title: Text(
-                    level['name'] as String,
+                    appProvider.getText(level['code'] as String),
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w500,
                     ),
                   ),
-                  subtitle: Text(level['description'] as String),
+                  subtitle: Text(appProvider.getText('${level['code']}_description')),
                   value: level['code'] as String,
                   groupValue: appProvider.selectedLevel,
                   onChanged: (value) {
@@ -786,7 +787,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ),
                   ),
                   child: Text(
-                    '학습 시작하기',
+                    appProvider.getText('start_learning'),
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),

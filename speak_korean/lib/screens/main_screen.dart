@@ -96,11 +96,11 @@ class MainScreen extends StatelessWidget {
                           const SizedBox(height: 16),
                           
                           _buildInfoRow(appProvider.getText('language'), _getLanguageName(appProvider.selectedLanguage)),
-                          _buildInfoRow(appProvider.getText('industry'), _getIndustryName(appProvider.selectedIndustry)),
-                          _buildInfoRow(appProvider.getText('job'), _getJobName(appProvider.selectedJob)),
-                          _buildInfoRow(appProvider.getText('dialect'), _getDialectName(appProvider.selectedDialect)),
-                          _buildInfoRow(appProvider.getText('level'), _getLevelName(appProvider.selectedLevel)),
-                          _buildInfoRow(appProvider.getText('daily_categories'), _getDailyCategoryNames(appProvider.selectedDailyCategories)),
+                          _buildInfoRow(appProvider.getText('industry'), _getIndustryName(appProvider, appProvider.selectedIndustry)),
+                          _buildInfoRow(appProvider.getText('job'), _getJobName(appProvider, appProvider.selectedJob)),
+                          _buildInfoRow(appProvider.getText('dialect'), _getDialectName(appProvider, appProvider.selectedDialect)),
+                          _buildInfoRow(appProvider.getText('level'), _getLevelName(appProvider, appProvider.selectedLevel)),
+                          _buildInfoRow(appProvider.getText('daily_categories'), _getDailyCategoryNames(appProvider, appProvider.selectedDailyCategories)),
                         ],
                       ),
                     ),
@@ -310,106 +310,25 @@ class MainScreen extends StatelessWidget {
     }
   }
   
-  String _getIndustryName(String industryCode) {
-    switch (industryCode) {
-      case 'agriculture':
-        return '농축산업';
-      case 'fishing':
-        return '어업';
-      case 'manufacturing':
-        return '제조업';
-      case 'construction':
-        return '건설업';
-      default:
-        return '건설업';
-    }
+  String _getIndustryName(AppProvider appProvider, String industryCode) {
+    return appProvider.getText(industryCode);
   }
   
-  String _getJobName(String jobCode) {
-    switch (jobCode) {
-      case 'formwork':
-        return '형틀목공';
-      case 'plumbing':
-        return '건축배관';
-      case 'carpentry':
-        return '건축목공';
-      case 'rebar':
-        return '철근';
-      case 'scaffolding':
-        return '비계';
-      case 'stonework':
-        return '석공';
-      case 'painting':
-        return '도장';
-      case 'bricklaying':
-        return '조적';
-      case 'tiling':
-        return '타일';
-      case 'concrete':
-        return '콘크리트';
-      default:
-        return '도장';
-    }
+  String _getJobName(AppProvider appProvider, String jobCode) {
+    return appProvider.getText(jobCode);
   }
   
-  String _getDialectName(String dialectCode) {
-    switch (dialectCode) {
-      case 'standard':
-        return '표준어';
-      case 'gyeonggi':
-        return '경기도';
-      case 'gangwon':
-        return '강원도';
-      case 'jeolla':
-        return '전라도';
-      case 'gyeongnam_west':
-        return '서부경남';
-      case 'gyeongsang':
-        return '경상도';
-      case 'chungcheong':
-        return '충청도';
-      case 'jeju':
-        return '제주도';
-      default:
-        return '경상도';
-    }
+  String _getDialectName(AppProvider appProvider, String dialectCode) {
+    // Align with onboarding codes (e.g., western_gyeongnam)
+    return appProvider.getText(dialectCode);
   }
   
-  String _getLevelName(String levelCode) {
-    switch (levelCode) {
-      case 'beginner':
-        return '초심자';
-      case 'elementary':
-        return '초급';
-      case 'intermediate':
-        return '중급';
-      case 'advanced':
-        return '고급';
-      case 'expert':
-        return '전문가';
-      default:
-        return '초심자';
-    }
+  String _getLevelName(AppProvider appProvider, String levelCode) {
+    return appProvider.getText(levelCode);
   }
   
-  String _getDailyCategoryNames(List<String> categories) {
-    final names = categories.map((code) {
-      switch (code) {
-        case 'medical':
-          return '의료건강';
-        case 'public':
-          return '행정공공서비스';
-        case 'culture':
-          return '문화여가';
-        case 'finance':
-          return '금융소비';
-        case 'transport':
-          return '교통이동';
-        default:
-          return code;
-      }
-    }).toList();
-    
+  String _getDailyCategoryNames(AppProvider appProvider, List<String> categories) {
+    final names = categories.map((code) => appProvider.getText(code)).toList();
     return names.join(', ');
   }
   
