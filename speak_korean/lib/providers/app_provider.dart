@@ -160,15 +160,17 @@ class AppProvider extends ChangeNotifier {
   String getKoreanScript(String key) {
     switch (key) {
       case 'script_1':
-        return '안녕하세요! 오늘은 캐나다에서 온 소식이 있어요. 첫 번째 문장부터 시작해볼까요?';
+        return '안녕하세요, 만나서 반갑습니다.';
       case 'script_2':
-        return '캐나다는 이번 주에 더 따뜻한 날씨를 경험하고 있어요. 따라해보세요.';
+        return '저는 베트남 사람입니다. 한국에 일하러 왔습니다.';
       case 'script_3':
-        return '훌륭해요! 다음 문장은 이거예요: 많은 사람들이 야외 활동을 즐기고 있어요. 따라해보세요.';
+        return '불나 불나, 피났어 피났어';
       case 'script_4':
-        return '정말 잘했어요! 이제 마지막 문장이에요: 날씨가 좋아서 모두가 행복해요. 따라해보세요.';
+        return '사장님 아파요. 배가 아파서 병원에 갑니다.';
       case 'script_5':
-        return '완벽해요! 오늘 연습을 모두 마쳤어요. 정말 잘했어요!';
+        return '팁 바꿔야 하나요? 신나 해요?';
+      case 'script_6':
+        return '행님 어디가네?';
       default:
         return key;
     }
@@ -196,15 +198,17 @@ class AppProvider extends ChangeNotifier {
   String _getKoreanScriptPrompt(String key) {
     switch (key) {
       case 'script_1':
-        return 'Hello! Today, I have some news from Canada. Let\'s start with the first sentence.';
+        return '\'안녕하세요\'. 첫 수업을 시작해 볼까요? \'안녕하세요\'는 처음 만났을 때 하는 인사말입니다. 더 정중하게 이렇게 말할 수 있습니다. \'안녕하세요, 만나서 반갑습니다\' 따라 해볼까요?';
       case 'script_2':
-        return 'Canada is experiencing warmer temperatures this week. Please repeat after me.';
+        return '잘했어요. 인사를 할 때 출신이 어디인지, 왜 한국에 왔는지를 함께 말해도 좋습니다. 이렇게요. \'저는 베트남 사람입니다. 한국에 일하러 왔습니다\' 따라 해볼까요?';
       case 'script_3':
-        return 'Great! The next sentence is: Many people are enjoying outdoor activities. Please repeat after me.';
+        return '좋았어요. 이번에는 긴급한 상황에서 쓰이는 표현을 알아볼까요? 불이 나거나 피가 났을 때는 이렇게 말하면 됩니다. \'불나 불나, 피났어 피났어\' 따라 해볼까요?';
       case 'script_4':
-        return 'Excellent! Now the final sentence: The weather is nice, so everyone is happy. Please repeat after me.';
+        return '잘했어요. 처음이라 여러 표현에 익숙지 않을 때는 같은 말을 반복함으로써 긴급함을 표현할 수 있습니다. 이번에는 아픈 상황에서 쓸 수 있는 말을 배워볼까요? 병원에 가고 싶을 때는 이렇게 말하면 됩니다. \'사장님 아파요. 배가 아파서 병원에 갑니다.\' 따라 해볼까요?';
       case 'script_5':
-        return 'Perfect! You\'ve completed all the practice for today. Well done!';
+        return '완벽해요. 일을 하다가 \'팁 바꿔야 하나요?\'는 실리콘 건의 팁을 바꿔야 하는지 물어볼 때 씁니다. 또 페인트의 신나를 섞어야 할지 물을 때는 \'신나 해요?\'라고 물어볼 수 있습니다. 따라 해볼까요? \'팁 바꿔야 하나요?\', \'신나 해요?\'';
+      case 'script_6':
+        return '잘했어요. 마지막으로 사투리 표현도 배워볼게요. 경상도에서 형이 어디 가는지를 물어볼 때 이런 표현을 쓸 수 있어요. \'행님 어디가네?\' 따라 해볼까요?';
       default:
         return key;
     }
@@ -214,15 +218,17 @@ class AppProvider extends ChangeNotifier {
   String _getEnglishScriptPrompt(String key) {
     switch (key) {
       case 'script_1':
-        return 'Hello! Today, I have some news from Canada. Let\'s start with the first sentence.';
+        return "Let's start the first lesson. '안녕하세요' is a greeting used when you meet someone for the first time. You can say it more politely like this: '안녕하세요, 만나서 반갑습니다'. Shall we repeat?";
       case 'script_2':
-        return 'Canada is experiencing warmer temperatures this week. Please repeat after me.';
+        return "Great job. When greeting, it's good to also say where you're from and why you came to Korea. Like this: '저는 베트남 사람입니다. 한국에 일하러 왔습니다'. Let's try repeating.";
       case 'script_3':
-        return 'Great! The next sentence is: Many people are enjoying outdoor activities. Please repeat after me.';
+        return "Good. Now let's learn expressions used in emergencies. When there is a fire or bleeding, you can say: '불나 불나, 피났어 피났어'. Please repeat.";
       case 'script_4':
-        return 'Excellent! Now the final sentence: The weather is nice, so everyone is happy. Please repeat after me.';
+        return "Well done. If you're not used to many expressions yet, repeating the same words can convey urgency. Now let's learn what to say when you're sick. When you want to go to the hospital, say: '사장님 아파요. 배가 아파서 병원에 갑니다.' Please repeat.";
       case 'script_5':
-        return 'Perfect! You\'ve completed all the practice for today. Well done!';
+        return "Perfect. At work, '팁 바꿔야 하나요?' is used to ask if you should change the tip of a silicone gun. When asking whether to mix thinner for paint, you can say '신나 해요?'. Let's repeat: '팁 바꿔야 하나요?', '신나 해요?'";
+      case 'script_6':
+        return "Great. Finally, let's learn a dialect expression. In Gyeongsang-do, you can ask where an older brother is going with: '행님 어디가네?' Please repeat.";
       default:
         return key;
     }
@@ -232,15 +238,17 @@ class AppProvider extends ChangeNotifier {
   String _getVietnameseScriptPrompt(String key) {
     switch (key) {
       case 'script_1':
-        return 'Xin chào! Hôm nay tôi có một số tin tức từ Canada. Hãy bắt đầu với câu đầu tiên.';
+        return "Chúng ta bắt đầu bài học đầu tiên nhé? '안녕하세요' là lời chào khi gặp lần đầu. Bạn có thể nói lịch sự hơn như thế này: '안녕하세요, 만나서 반갑습니다'. Hãy lặp lại nhé.";
       case 'script_2':
-        return 'Canada đang trải qua nhiệt độ ấm hơn trong tuần này. Hãy lặp lại theo tôi.';
+        return "Tốt lắm. Khi chào hỏi, bạn cũng có thể nói bạn đến từ đâu và vì sao bạn đến Hàn Quốc. Ví dụ: '저는 베트남 사람입니다. 한국에 일하러 왔습니다'. Cùng lặp lại nhé.";
       case 'script_3':
-        return 'Tuyệt vời! Câu tiếp theo là: Nhiều người đang tận hưởng các hoạt động ngoài trời. Hãy lặp lại theo tôi.';
+        return "Tốt. Bây giờ học các câu dùng trong tình huống khẩn cấp. Khi có cháy hoặc chảy máu, bạn có thể nói: '불나 불나, 피났어 피났어'. Hãy lặp lại.";
       case 'script_4':
-        return 'Xuất sắc! Bây giờ là câu cuối cùng: Thời tiết đẹp nên mọi người đều hạnh phúc. Hãy lặp lại theo tôi.';
+        return "Giỏi lắm. Khi chưa quen nhiều cách diễn đạt, lặp lại cùng một câu cũng giúp thể hiện sự khẩn cấp. Bây giờ học câu dùng khi bị đau. Khi muốn đi bệnh viện, hãy nói: '사장님 아파요. 배가 아파서 병원에 갑니다.' Hãy lặp lại.";
       case 'script_5':
-        return 'Hoàn hảo! Bạn đã hoàn thành tất cả bài tập cho hôm nay. Làm rất tốt!';
+        return "Hoàn hảo. Khi làm việc, '팁 바꿔야 하나요?' dùng khi hỏi có cần thay đầu súng silicon không. Khi muốn hỏi có pha dung môi cho sơn không, bạn có thể nói '신나 해요?'. Cùng lặp lại: '팁 바꿔야 하나요?', '신나 해요?'";
+      case 'script_6':
+        return "Tốt lắm. Cuối cùng, học một cách nói phương ngữ. Ở tỉnh Gyeongsang, bạn có thể hỏi đi đâu như sau: '행님 어디가네?'. Hãy lặp lại.";
       default:
         return key;
     }
@@ -250,15 +258,17 @@ class AppProvider extends ChangeNotifier {
   String _getThaiScriptPrompt(String key) {
     switch (key) {
       case 'script_1':
-        return 'สวัสดี! วันนี้ฉันมีข่าวจากแคนาดา มาเริ่มต้นด้วยประโยคแรกกันเถอะ';
+        return "มาเริ่มบทเรียนแรกกันเถอะ '안녕하세요' เป็นคำทักทายเมื่อพบกันครั้งแรก คุณสามารถพูดให้สุภาพขึ้นได้แบบนี้: '안녕하세요, 만나서 반갑습니다' มาพูดตามกันไหม";
       case 'script_2':
-        return 'แคนาดากำลังประสบกับอุณหภูมิที่อุ่นขึ้นในสัปดาห์นี้ กรุณาพูดตามฉัน';
+        return "เก่งมาก เวลาเราทักทาย อาจบอกด้วยว่ามาจากไหนและทำไมถึงมาประเทศเกาหลี ตัวอย่างเช่น: '저는 베트남 사람입니다. 한국에 일하러 왔습니다' มาลองพูดตามกัน";
       case 'script_3':
-        return 'เยี่ยม! ประโยคถัดไปคือ: หลายคนกำลังเพลิดเพลินกับกิจกรรมกลางแจ้ง กรุณาพูดตามฉัน';
+        return "ดีมาก คราวนี้มารู้จักสำนวนที่ใช้ในสถานการณ์ฉุกเฉิน หากเกิดไฟไหม้หรือมีเลือดออก สามารถพูดว่า: '불나 불나, 피났어 피났어' กรุณาพูดตาม";
       case 'script_4':
-        return 'ยอดเยี่ยม! ตอนนี้เป็นประโยคสุดท้าย: อากาศดีดังนั้นทุกคนจึงมีความสุข กรุณาพูดตามฉัน';
+        return "เยี่ยม หากยังไม่คุ้นเคยกับหลายสำนวน การพูดซ้ำสามารถสื่อถึงความเร่งด่วนได้ ตอนนี้มารู้จักสำนวนเมื่อป่วย หากอยากไปโรงพยาบาล ให้พูดว่า: '사장님 아파요. 배가 아파서 병원에 갑니다.' พูดตามกันนะ";
       case 'script_5':
-        return 'สมบูรณ์แบบ! คุณได้เสร็จสิ้นการฝึกฝนทั้งหมดสำหรับวันนี้แล้ว ทำได้ดีมาก!';
+        return "สมบูรณ์แบบ ขณะทำงาน '팁 바꿔야 하나요?' ใช้ถามว่าต้องเปลี่ยนหัวปืนซิลิโคนไหม และเวลาจะถามว่าต้องผสมน้ำยาทินเนอร์สำหรับสีไหม สามารถพูดว่า '신나 해요?' มาพูดตาม: '팁 바꿔야 하나요?', '신나 해요?'";
+      case 'script_6':
+        return "เก่งมาก สุดท้ายมาศึกษาสำนวนท้องถิ่นกัน ที่คยองซังโด สามารถถามว่าไปไหนได้ว่า: '행님 어디가네?' กรุณาพูดตาม";
       default:
         return key;
     }
@@ -268,15 +278,17 @@ class AppProvider extends ChangeNotifier {
   String _getIndonesianScriptPrompt(String key) {
     switch (key) {
       case 'script_1':
-        return 'Halo! Hari ini saya punya berita dari Kanada. Mari kita mulai dengan kalimat pertama.';
+        return "Mari mulai pelajaran pertama. '안녕하세요' adalah salam saat pertama kali bertemu. Anda bisa mengatakannya lebih sopan seperti ini: '안녕하세요, 만나서 반갑습니다'. Ayo ulangi.";
       case 'script_2':
-        return 'Kanada mengalami suhu yang lebih hangat minggu ini. Silakan ulangi setelah saya.';
+        return "Bagus. Saat menyapa, Anda juga bisa mengatakan dari mana asal Anda dan mengapa datang ke Korea. Contohnya: '저는 베트남 사람입니다. 한국에 일하러 왔습니다'. Mari ulangi.";
       case 'script_3':
-        return 'Bagus! Kalimat berikutnya adalah: Banyak orang menikmati aktivitas luar ruangan. Silakan ulangi setelah saya.';
+        return "Baik. Sekarang pelajari ungkapan untuk situasi darurat. Saat ada kebakaran atau pendarahan, Anda bisa berkata: '불나 불나, 피났어 피났어'. Silakan ulangi.";
       case 'script_4':
-        return 'Luar biasa! Sekarang kalimat terakhir: Cuacanya bagus, jadi semua orang bahagia. Silakan ulangi setelah saya.';
+        return "Bagus sekali. Jika belum terbiasa dengan banyak ungkapan, mengulangi kalimat yang sama dapat menunjukkan keadaan darurat. Sekarang pelajari ungkapan saat sakit. Ketika ingin pergi ke rumah sakit, katakan: '사장님 아파요. 배가 아파서 병원에 갑니다.' Mari ulangi.";
       case 'script_5':
-        return 'Sempurna! Anda telah menyelesaikan semua latihan untuk hari ini. Kerja bagus!';
+        return "Sempurna. Saat bekerja, '팁 바꿔야 하나요?' digunakan untuk menanyakan apakah harus mengganti ujung pistol silikon. Saat ingin menanyakan apakah perlu mencampur thinner untuk cat, Anda bisa mengatakan '신나 해요?'. Mari ulangi: '팁 바꿔야 하나요?', '신나 해요?'";
+      case 'script_6':
+        return "Bagus. Terakhir, mari pelajari ungkapan dialek. Di Gyeongsang-do, Anda bisa bertanya seperti ini: '행님 어디가네?' Silakan ulangi.";
       default:
         return key;
     }
@@ -346,6 +358,36 @@ class AppProvider extends ChangeNotifier {
         return '이전';
       case 'next':
         return '다음';
+      case 'hide':
+        return '숨기기';
+      case 'save':
+        return '저장';
+      case 'retry':
+        return '다시';
+      case 'recording':
+        return '녹음 중...';
+      case 'hold_to_record':
+        return '마이크를 길게 눌러 녹음';
+      case 'listen':
+        return '듣기';
+      case 'translate':
+        return '번역';
+      case 'progress':
+        return '진행 상황';
+      case 'practice_complete_title':
+        return '연습 완료!';
+      case 'practice_complete_message_1':
+        return '오늘의 모든 연습을 완료했습니다!';
+      case 'practice_complete_message_2':
+        return '정말 잘했어요! 🎉';
+      case 'complete':
+        return '완료';
+      case 'pronunciation_improvement_needed':
+        return '발음 개선 필요';
+      case 'pronunciation_issue':
+        return '발음에 약간의 문제가 있어요.';
+      case 'try_again_message':
+        return '다시 한 번 시도해보세요!';
       case 'select_language_description':
         return '서비스를 이용할 언어를 선택해주세요';
       case 'select_industry_description':
@@ -511,6 +553,36 @@ class AppProvider extends ChangeNotifier {
         return 'Previous';
       case 'next':
         return 'Next';
+      case 'hide':
+        return 'Hide';
+      case 'save':
+        return 'Save';
+      case 'retry':
+        return 'Retry';
+      case 'recording':
+        return 'Recording...';
+      case 'hold_to_record':
+        return 'Hold the mic to record';
+      case 'listen':
+        return 'Listen';
+      case 'translate':
+        return 'Translate';
+      case 'progress':
+        return 'Progress';
+      case 'practice_complete_title':
+        return 'Practice Complete!';
+      case 'practice_complete_message_1':
+        return 'You have completed all practice for today!';
+      case 'practice_complete_message_2':
+        return 'Great job! 🎉';
+      case 'complete':
+        return 'Done';
+      case 'pronunciation_improvement_needed':
+        return 'Pronunciation Improvement Needed';
+      case 'pronunciation_issue':
+        return 'There are slight issues with your pronunciation.';
+      case 'try_again_message':
+        return 'Please try again!';
       case 'select_language_description':
         return 'Please select the language to use';
       case 'select_industry_description':
@@ -676,6 +748,36 @@ class AppProvider extends ChangeNotifier {
         return 'Trước';
       case 'next':
         return 'Tiếp theo';
+      case 'hide':
+        return 'Ẩn';
+      case 'save':
+        return 'Lưu';
+      case 'retry':
+        return 'Thử lại';
+      case 'recording':
+        return 'Đang ghi...';
+      case 'hold_to_record':
+        return 'Nhấn giữ micro để ghi âm';
+      case 'listen':
+        return 'Nghe';
+      case 'translate':
+        return 'Dịch';
+      case 'progress':
+        return 'Tiến độ';
+      case 'practice_complete_title':
+        return 'Hoàn thành luyện tập!';
+      case 'practice_complete_message_1':
+        return 'Bạn đã hoàn thành tất cả luyện tập hôm nay!';
+      case 'practice_complete_message_2':
+        return 'Làm rất tốt! 🎉';
+      case 'complete':
+        return 'Hoàn tất';
+      case 'pronunciation_improvement_needed':
+        return 'Cần cải thiện phát âm';
+      case 'pronunciation_issue':
+        return 'Phát âm của bạn còn một chút vấn đề.';
+      case 'try_again_message':
+        return 'Hãy thử lại nhé!';
       case 'select_language_description':
         return 'Vui lòng chọn ngôn ngữ sử dụng';
       case 'select_industry_description':
@@ -841,6 +943,36 @@ class AppProvider extends ChangeNotifier {
         return 'ก่อนหน้า';
       case 'next':
         return 'ถัดไป';
+      case 'hide':
+        return 'ซ่อน';
+      case 'save':
+        return 'บันทึก';
+      case 'retry':
+        return 'ลองอีกครั้ง';
+      case 'recording':
+        return 'กำลังบันทึก...';
+      case 'hold_to_record':
+        return 'กดปุ่มไมค์ค้างเพื่อบันทึก';
+      case 'listen':
+        return 'ฟัง';
+      case 'translate':
+        return 'แปล';
+      case 'progress':
+        return 'ความคืบหน้า';
+      case 'practice_complete_title':
+        return 'ฝึกเสร็จสิ้น!';
+      case 'practice_complete_message_1':
+        return 'คุณได้ทำแบบฝึกหัดวันนี้ครบแล้ว!';
+      case 'practice_complete_message_2':
+        return 'เยี่ยมมาก! 🎉';
+      case 'complete':
+        return 'เสร็จสิ้น';
+      case 'pronunciation_improvement_needed':
+        return 'ควรปรับปรุงการออกเสียง';
+      case 'pronunciation_issue':
+        return 'การออกเสียงของคุณมีปัญหาเล็กน้อย.';
+      case 'try_again_message':
+        return 'โปรดลองอีกครั้ง!';
       case 'select_language_description':
         return 'โปรดเลือกภาษาที่ต้องการใช้';
       case 'select_industry_description':
@@ -1006,6 +1138,36 @@ class AppProvider extends ChangeNotifier {
         return 'Sebelumnya';
       case 'next':
         return 'Berikutnya';
+      case 'hide':
+        return 'Sembunyikan';
+      case 'save':
+        return 'Simpan';
+      case 'retry':
+        return 'Coba lagi';
+      case 'recording':
+        return 'Merekam...';
+      case 'hold_to_record':
+        return 'Tahan mikrofon untuk merekam';
+      case 'listen':
+        return 'Dengar';
+      case 'translate':
+        return 'Terjemahkan';
+      case 'progress':
+        return 'Progres';
+      case 'practice_complete_title':
+        return 'Latihan Selesai!';
+      case 'practice_complete_message_1':
+        return 'Anda telah menyelesaikan semua latihan hari ini!';
+      case 'practice_complete_message_2':
+        return 'Kerja bagus! 🎉';
+      case 'complete':
+        return 'Selesai';
+      case 'pronunciation_improvement_needed':
+        return 'Perlu Peningkatan Pengucapan';
+      case 'pronunciation_issue':
+        return 'Ada sedikit masalah pada pengucapan Anda.';
+      case 'try_again_message':
+        return 'Silakan coba lagi!';
       case 'select_language_description':
         return 'Pilih bahasa yang akan digunakan';
       case 'select_industry_description':
