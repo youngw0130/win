@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_tts/flutter_tts.dart';
 
 import '../providers/app_provider.dart';
 
@@ -22,12 +23,15 @@ class _StudyScreenState extends State<StudyScreen> with TickerProviderStateMixin
   late AnimationController _waveController;
   late Animation<double> _pulseAnimation;
   late Animation<double> _waveAnimation;
+  late FlutterTts _tts;
+  bool _ttsReady = false;
 
   @override
   void initState() {
     super.initState();
     _initializeAnimations();
     _initializeConversation();
+    _initTts();
   }
 
   void _initializeAnimations() {
@@ -60,6 +64,10 @@ class _StudyScreenState extends State<StudyScreen> with TickerProviderStateMixin
         'timestamp': DateTime.now(),
       }
     ];
+    // Auto TTS on first script
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _speakCurrentScript();
+    });
   }
 
   String _getCurrentScript() {
@@ -77,7 +85,56 @@ class _StudyScreenState extends State<StudyScreen> with TickerProviderStateMixin
   void dispose() {
     _pulseController.dispose();
     _waveController.dispose();
+    if (_ttsReady) {
+      _tts.stop();
+    }
     super.dispose();
+  }
+
+  Future<void> _initTts() async {
+    _tts = FlutterTts();
+    await _tts.setVolume(1.0);
+    await _tts.setSpeechRate(0.45);
+    await _tts.setPitch(1.0);
+    _ttsReady = true;
+  }
+
+  String _localeFor(String lang) {
+    switch (lang) {
+      case 'ko':
+        return 'ko-KR';
+      case 'en':
+        return 'en-US';
+      case 'vi':
+        return 'vi-VN';
+      case 'th':
+        return 'th-TH';
+      case 'id':
+        return 'id-ID';
+      default:
+        return 'ko-KR';
+    }
+  }
+
+  Future<void> _speakCurrentScript() async {
+    if (!_ttsReady || !mounted) return;
+    final appProvider = context.read<AppProvider>();
+    final scriptKey = 'script_${_currentScriptIndex + 1}';
+    final prompt = appProvider.getScriptPrompt(scriptKey);
+    final korean = appProvider.getKoreanScript(scriptKey);
+    try {
+      await _tts.stop();
+      await _tts.setLanguage(_localeFor(appProvider.selectedLanguage));
+      if (prompt.isNotEmpty) {
+        await _tts.speak(prompt);
+      }
+      // Slight gap then speak Korean line
+      await Future.delayed(const Duration(milliseconds: 350));
+      await _tts.setLanguage('ko-KR');
+      if (korean.isNotEmpty) {
+        await _tts.speak(korean);
+      }
+    } catch (_) {}
   }
 
   @override
@@ -536,6 +593,7 @@ class _StudyScreenState extends State<StudyScreen> with TickerProviderStateMixin
         'timestamp': DateTime.now(),
       });
     });
+    _speakCurrentScript();
   }
 
   void _showPracticeComplete() {
