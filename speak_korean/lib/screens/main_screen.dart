@@ -194,7 +194,11 @@ class MainScreen extends StatelessWidget {
                   // 단어장 카드
                   GestureDetector(
                     onTap: () {
-                      _showComingSoonDialog(context, appProvider.getText('vocabulary'));
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (context) => const VocabularyScreen(),
+                        ),
+                      );
                     },
                     child: Card(
                       elevation: 6,
