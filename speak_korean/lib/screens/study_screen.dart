@@ -22,14 +22,14 @@ class _StudyScreenState extends State<StudyScreen> with TickerProviderStateMixin
   late AnimationController _waveController;
   late Animation<double> _pulseAnimation;
   late Animation<double> _waveAnimation;
-  
+
   @override
   void initState() {
     super.initState();
     _initializeAnimations();
     _initializeConversation();
   }
-  
+
   void _initializeAnimations() {
     _pulseController = AnimationController(
       duration: const Duration(milliseconds: 1500),
@@ -39,19 +39,19 @@ class _StudyScreenState extends State<StudyScreen> with TickerProviderStateMixin
       duration: const Duration(milliseconds: 2000),
       vsync: this,
     );
-    
+
     _pulseAnimation = Tween<double>(begin: 1.0, end: 1.2).animate(
       CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
     );
-    
+
     _waveAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(parent: _waveController, curve: Curves.easeInOut),
     );
-    
+
     _pulseController.repeat(reverse: true);
     _waveController.repeat();
   }
-  
+
   void _initializeConversation() {
     _conversationHistory = [
       {
@@ -61,26 +61,25 @@ class _StudyScreenState extends State<StudyScreen> with TickerProviderStateMixin
       }
     ];
   }
-  
+
   String _getCurrentScript() {
     final appProvider = context.read<AppProvider>();
     final scriptKey = 'script_${_currentScriptIndex + 1}';
-    
-    // 한국어 대사와 설정 언어 프롬프트를 조합
+
+    // 한국어 대사는 ""로 묶어서 표시
     final koreanScript = appProvider.getKoreanScript(scriptKey);
     final scriptPrompt = appProvider.getScriptPrompt(scriptKey);
-    
-    // 한국어 대사는 ""로 묶어서 표시
+
     return '${scriptPrompt} "${koreanScript}"';
   }
-  
+
   @override
   void dispose() {
     _pulseController.dispose();
     _waveController.dispose();
     super.dispose();
   }
-  
+
   @override
   Widget build(BuildContext context) {
     return Consumer<AppProvider>(
@@ -110,7 +109,7 @@ class _StudyScreenState extends State<StudyScreen> with TickerProviderStateMixin
               onPressed: () => Navigator.of(context).pop(),
             ),
             title: Text(
-              '자유 토픽 롤플레이',
+              appProvider.getText('study'),
               style: TextStyle(
                 color: Colors.grey[800],
                 fontWeight: FontWeight.bold,
@@ -164,7 +163,7 @@ class _StudyScreenState extends State<StudyScreen> with TickerProviderStateMixin
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          '진행 상황',
+                          appProvider.getText('progress'),
                           style: TextStyle(
                             color: Colors.grey[700],
                             fontSize: 16,
@@ -178,7 +177,7 @@ class _StudyScreenState extends State<StudyScreen> with TickerProviderStateMixin
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: Text(
-                            '${_currentScriptIndex + 1} / 5',
+                            '${_currentScriptIndex + 1} / 6',
                             style: TextStyle(
                               color: Colors.blue[700],
                               fontSize: 14,
@@ -190,7 +189,7 @@ class _StudyScreenState extends State<StudyScreen> with TickerProviderStateMixin
                     ),
                     const SizedBox(height: 16),
                     LinearProgressIndicator(
-                      value: (_currentScriptIndex + 1) / 5,
+                      value: (_currentScriptIndex + 1) / 6,
                       backgroundColor: Colors.grey[200],
                       valueColor: AlwaysStoppedAnimation<Color>(
                         Colors.blue[400]!,
@@ -200,7 +199,7 @@ class _StudyScreenState extends State<StudyScreen> with TickerProviderStateMixin
                   ],
                 ),
               ),
-              
+
               // 대화 히스토리
               Expanded(
                 child: Container(
@@ -214,7 +213,7 @@ class _StudyScreenState extends State<StudyScreen> with TickerProviderStateMixin
                   ),
                 ),
               ),
-              
+
               // 녹음 컨트롤
               Container(
                 margin: const EdgeInsets.all(20),
@@ -234,12 +233,12 @@ class _StudyScreenState extends State<StudyScreen> with TickerProviderStateMixin
                 child: Column(
                   children: [
                     // 음성 파형 표시
-                    Container(
+                    SizedBox(
                       height: 60,
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: List.generate(12, (index) {
-                          final height = _isRecording 
+                          final height = _isRecording
                               ? 20.0 + (index % 4) * 15.0 + (_waveAnimation.value * 10)
                               : 8.0;
                           return Container(
@@ -254,9 +253,9 @@ class _StudyScreenState extends State<StudyScreen> with TickerProviderStateMixin
                         }),
                       ),
                     ),
-                    
-                    const SizedBox(height: 24),
-                    
+
+                    const SizedBox(height: 16),
+
                     // 녹음 버튼
                     GestureDetector(
                       onTapDown: (_) => _startRecording(),
@@ -292,11 +291,13 @@ class _StudyScreenState extends State<StudyScreen> with TickerProviderStateMixin
                         },
                       ),
                     ),
-                    
+
                     const SizedBox(height: 16),
-                    
+
                     Text(
-                      _isRecording ? '녹음 중...' : '마이크를 길게 눌러 녹음',
+                      _isRecording
+                          ? context.read<AppProvider>().getText('recording')
+                          : context.read<AppProvider>().getText('hold_to_record'),
                       style: TextStyle(
                         color: Colors.grey[600],
                         fontSize: 14,
@@ -311,12 +312,12 @@ class _StudyScreenState extends State<StudyScreen> with TickerProviderStateMixin
       },
     );
   }
-  
+
   Widget _buildMessageBubble(Map<String, dynamic> message, AppProvider appProvider) {
     final isAI = message['type'] == 'ai';
     final content = message['content'] as String;
     final timestamp = message['timestamp'] as DateTime;
-    
+
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: Row(
@@ -355,13 +356,13 @@ class _StudyScreenState extends State<StudyScreen> with TickerProviderStateMixin
                   const SizedBox(height: 12),
                   Row(
                     children: [
-                      _buildActionButton(Icons.volume_up, '듣기', Colors.blue[400]!),
+                      _buildActionButton(Icons.volume_up, appProvider.getText('listen'), Colors.blue[400]!),
                       const SizedBox(width: 8),
-                      _buildActionButton(Icons.text_fields, '번역', Colors.green[400]!),
+                      _buildActionButton(Icons.text_fields, appProvider.getText('translate'), Colors.green[400]!),
                       const SizedBox(width: 8),
-                      _buildActionButton(Icons.visibility_off, '숨기기', Colors.orange[400]!),
+                      _buildActionButton(Icons.visibility_off, appProvider.getText('hide'), Colors.orange[400]!),
                       const Spacer(),
-                      _buildActionButton(Icons.bookmark_border, '저장', Colors.purple[400]!),
+                      _buildActionButton(Icons.bookmark_border, appProvider.getText('save'), Colors.purple[400]!),
                     ],
                   ),
                 ],
@@ -403,7 +404,7 @@ class _StudyScreenState extends State<StudyScreen> with TickerProviderStateMixin
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      _buildActionButton(Icons.replay, '다시', Colors.blue[400]!),
+                      _buildActionButton(Icons.replay, appProvider.getText('retry'), Colors.blue[400]!),
                     ],
                   ),
                 ],
@@ -414,40 +415,50 @@ class _StudyScreenState extends State<StudyScreen> with TickerProviderStateMixin
       ),
     );
   }
-  
+
   Widget _buildActionButton(IconData icon, String label, Color color) {
     return Container(
-      padding: const EdgeInsets.all(6),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
       decoration: BoxDecoration(
         color: color.withOpacity(0.1),
         borderRadius: BorderRadius.circular(8),
       ),
-      child: Icon(icon, color: color, size: 18),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, color: color, size: 18),
+          const SizedBox(width: 6),
+          Text(
+            label,
+            style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w600),
+          ),
+        ],
+      ),
     );
   }
-  
+
   void _startRecording() {
     setState(() {
       _isRecording = true;
     });
     _waveController.repeat();
   }
-  
+
   void _stopRecording() {
     setState(() {
       _isRecording = false;
     });
     _waveController.stop();
-    
+
     // 녹음 완료 후 피드백 제공
     _provideFeedback();
   }
-  
+
   void _provideFeedback() {
     // 랜덤 피드백 생성 (실제로는 음성 인식 결과에 따라)
     final random = DateTime.now().millisecondsSinceEpoch % 100;
     final isCorrect = random > 30; // 70% 확률로 정답
-    
+
     if (isCorrect) {
       // 정답인 경우
       setState(() {
@@ -458,10 +469,10 @@ class _StudyScreenState extends State<StudyScreen> with TickerProviderStateMixin
           'isCorrect': true,
         });
       });
-      
+
       // 다음 스크립트로 이동
       Future.delayed(const Duration(seconds: 1), () {
-        if (mounted && _currentScriptIndex < 4) {
+        if (mounted && _currentScriptIndex < 5) {
           _nextScript();
         } else if (mounted) {
           _showPracticeComplete();
@@ -472,7 +483,7 @@ class _StudyScreenState extends State<StudyScreen> with TickerProviderStateMixin
       _showFeedbackDialog();
     }
   }
-  
+
   void _showFeedbackDialog() {
     showDialog(
       context: context,
@@ -485,15 +496,15 @@ class _StudyScreenState extends State<StudyScreen> with TickerProviderStateMixin
           children: [
             Icon(Icons.info_outline, color: Colors.orange[600]),
             const SizedBox(width: 8),
-            Text('발음 개선 필요'),
+            Text(context.read<AppProvider>().getText('pronunciation_improvement_needed')),
           ],
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('발음에 약간의 문제가 있어요.'),
+            Text(context.read<AppProvider>().getText('pronunciation_issue')),
             const SizedBox(height: 8),
-            Text('다시 한 번 시도해보세요!'),
+            Text(context.read<AppProvider>().getText('try_again_message')),
           ],
         ),
         actions: [
@@ -501,23 +512,23 @@ class _StudyScreenState extends State<StudyScreen> with TickerProviderStateMixin
             onPressed: () {
               Navigator.of(context).pop();
             },
-            child: const Text('다시 시도'),
+            child: Text(context.read<AppProvider>().getText('retry')),
           ),
         ],
       ),
     );
   }
-  
+
   String _getCurrentKoreanScript() {
     final appProvider = context.read<AppProvider>();
     final scriptKey = 'script_${_currentScriptIndex + 1}';
     return appProvider.getKoreanScript(scriptKey);
   }
-  
+
   void _nextScript() {
     setState(() {
       _currentScriptIndex++;
-      
+
       // AI의 다음 메시지 추가
       _conversationHistory.add({
         'type': 'ai',
@@ -526,7 +537,7 @@ class _StudyScreenState extends State<StudyScreen> with TickerProviderStateMixin
       });
     });
   }
-  
+
   void _showPracticeComplete() {
     showDialog(
       context: context,
@@ -539,15 +550,15 @@ class _StudyScreenState extends State<StudyScreen> with TickerProviderStateMixin
           children: [
             Icon(Icons.celebration, color: Colors.green[600]),
             const SizedBox(width: 8),
-            Text('연습 완료!'),
+            Text(context.read<AppProvider>().getText('practice_complete_title')),
           ],
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('오늘의 모든 연습을 완료했습니다!'),
+            Text(context.read<AppProvider>().getText('practice_complete_message_1')),
             const SizedBox(height: 8),
-            Text('정말 잘했어요! 🎉'),
+            Text(context.read<AppProvider>().getText('practice_complete_message_2')),
           ],
         ),
         actions: [
@@ -556,7 +567,7 @@ class _StudyScreenState extends State<StudyScreen> with TickerProviderStateMixin
               Navigator.of(context).pop();
               Navigator.of(context).pop();
             },
-            child: const Text('완료'),
+            child: Text(context.read<AppProvider>().getText('complete')),
           ),
         ],
       ),
