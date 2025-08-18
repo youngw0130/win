@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../providers/app_provider.dart';
 import 'study_screen.dart';
+import 'vocabulary_screen.dart';
 
 class MainScreen extends StatelessWidget {
   const MainScreen({super.key});
